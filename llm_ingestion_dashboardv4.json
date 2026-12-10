@@ -1,0 +1,1172 @@
+{
+  "title": "NewHorizons - LLM Ingestion Monitoring",
+  "uid": "nh-llm-ingestion",
+  "tags": [
+    "llm",
+    "loki",
+    "ingestion"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "1m",
+  "editable": true,
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "LLM total",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "INFO",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 3,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[INFO ]\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "green"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "WARN (raw lines)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "ERROR",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 13,
+        "y": 0,
+        "w": 3,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[ERROR]\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Error rate %",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "100 * sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[ERROR]\" [$__range])) / sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent",
+          "decimals": 1,
+          "noValue": "0",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 5
+              },
+              {
+                "color": "red",
+                "value": 15
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Retries",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"Retrying\" [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "purple"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "purple",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "LLM messages by level",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 16,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[INFO ]\" [$__interval]))",
+          "legendFormat": "INFO",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "B",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" [$__interval]))",
+          "legendFormat": "WARN",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "C",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[ERROR]\" [$__interval]))",
+          "legendFormat": "ERROR",
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "stacking": {
+              "mode": "normal"
+            },
+            "lineWidth": 1
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "INFO"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WARN"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ERROR"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "piechart",
+      "title": "Level distribution",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 4,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[INFO ]\" [$__range]))",
+          "legendFormat": "INFO",
+          "queryType": "instant"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "B",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" [$__range]))",
+          "legendFormat": "WARN",
+          "queryType": "instant"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "C",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[ERROR]\" [$__range]))",
+          "legendFormat": "ERROR",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "INFO"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "green"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "WARN"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "orange"
+                }
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "ERROR"
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "mode": "fixed",
+                  "fixedColor": "red"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "pieType": "donut",
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "LLM issue breakdown",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"status code 504\" [$__interval]))",
+          "legendFormat": "504 stream timeout",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "B",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"Retrying\" [$__interval]))",
+          "legendFormat": "Retrying",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "C",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"response processing failure\" [$__interval]))",
+          "legendFormat": "Response processing failure",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "D",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"exceeds the model\" [$__interval]))",
+          "legendFormat": "Context length exceeded",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "E",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"Access token has been acquired\" [$__interval]))",
+          "legendFormat": "Token acquired",
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "bargauge",
+      "title": "Issues total (selected range)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"status code 504\" [$__range]))",
+          "legendFormat": "504 stream timeout",
+          "queryType": "instant"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "B",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"Retrying\" [$__range]))",
+          "legendFormat": "Retrying",
+          "queryType": "instant"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "C",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"response processing failure\" [$__range]))",
+          "legendFormat": "Response processing failure",
+          "queryType": "instant"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "D",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"exceeds the model\" [$__range]))",
+          "legendFormat": "Context length exceeded",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "table",
+      "title": "Errors by component (logger)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum by (logger) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[ERROR]\" | regexp `\\]\\s+(?P<logger>\\S+)\\s+-` [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ],
+            "mode": "seriesToRows"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Last *",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "type": "table",
+      "title": "Warnings by component (logger)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 7
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "sum by (logger) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" | regexp `\\]\\s+(?P<logger>\\S+)\\s+-` [$__range]))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ],
+            "mode": "seriesToRows"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Last *",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "type": "logs",
+      "title": "LLM errors & warnings",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 35,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "{filename=~\"$filename\"} |= \"$llm\" |~ \"\\\\[(ERROR|WARN )\\\\]\"",
+          "legendFormat": "",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true,
+        "dedupStrategy": "none"
+      }
+    },
+    {
+      "id": 14,
+      "type": "logs",
+      "title": "All LLM logs",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "{filename=~\"$filename\"} |= \"$llm\"",
+          "legendFormat": "",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true,
+        "dedupStrategy": "none"
+      }
+    },
+    {
+      "id": 15,
+      "type": "stat",
+      "title": "WARN (distinct docs)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 9,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "count(sum by (doc_id) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" | regexp \"document <(?P<doc_id>[^>]+)>\" | __error__=\"\" [$__range])))",
+          "legendFormat": "",
+          "queryType": "instant"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "background",
+        "graphMode": "area",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "textMode": "value"
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "WARN: distinct docs vs raw lines",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "count(sum by (doc_id) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" | regexp \"document <(?P<doc_id>[^>]+)>\" | __error__=\"\" [$__interval])))",
+          "legendFormat": "distinct docs",
+          "queryType": "range"
+        },
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "B",
+          "expr": "sum(count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" [$__interval]))",
+          "legendFormat": "raw lines",
+          "queryType": "range"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineWidth": 2
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "sum",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Top WARN documents (occurrences)",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 20,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "topk(20, sum by (doc_id) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" | regexp \"document <(?P<doc_id>[^>]+)>\" | __error__=\"\" [$__range])))",
+          "legendFormat": "{{doc_id}}",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ],
+            "mode": "seriesToRows"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Last *",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "WARN by message type",
+      "datasource": {
+        "type": "loki",
+        "uid": "afkgqg8z7bx8ga"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 20,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "loki",
+            "uid": "afkgqg8z7bx8ga"
+          },
+          "refId": "A",
+          "expr": "topk(15, sum by (logger, msg) (count_over_time({filename=~\"$filename\"} |= \"$llm\" |= \"[WARN ]\" | regexp `\\]\\s+(?P<logger>\\S+)\\s+-\\s+(?P<msg>[^<0-9]{1,80})` | __error__=\"\" [$__range])))",
+          "legendFormat": "{{logger}} - {{msg}}",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ],
+            "mode": "seriesToRows"
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "sortBy": [
+          {
+            "displayName": "Last *",
+            "desc": true
+          }
+        ]
+      }
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "name": "filename",
+        "label": "Log file",
+        "type": "textbox",
+        "query": ".*/(ingestion|llm-proc).log",
+        "current": {
+          "text": ".*/(ingestion|llm-proc).log",
+          "value": ".*/(ingestion|llm-proc).log"
+        }
+      },
+      {
+        "name": "llm",
+        "label": "Filter",
+        "type": "textbox",
+        "query": "LLM",
+        "current": {
+          "text": "LLM",
+          "value": "LLM"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,1248 @@
+{
+  "uid": "internal-reco",
+  "title": "Internal Reco – Missing / Discarded / Indexing errors",
+  "tags": [
+    "reco",
+    "internal",
+    "postgres",
+    "newh"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": true,
+  "graphTooltip": 1,
+  "refresh": "5m",
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "DS",
+        "label": "Datasource",
+        "type": "datasource",
+        "query": "grafana-postgresql-datasource",
+        "regex": "/postgresql_aps/",
+        "refresh": 1,
+        "hide": 0,
+        "current": {},
+        "options": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${DS}"
+        },
+        "query": "SELECT DISTINCT COALESCE(status,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "definition": "SELECT DISTINCT COALESCE(status,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "receiver",
+        "label": "Receiver",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${DS}"
+        },
+        "query": "SELECT DISTINCT COALESCE(upstream_receiver,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "definition": "SELECT DISTINCT COALESCE(upstream_receiver,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "gtype",
+        "label": "Generic type",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${DS}"
+        },
+        "query": "SELECT DISTINCT COALESCE(generic_type,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "definition": "SELECT DISTINCT COALESCE(generic_type,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "mtype",
+        "label": "Msg type",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "${DS}"
+        },
+        "query": "SELECT DISTINCT COALESCE(msg_type,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "definition": "SELECT DISTINCT COALESCE(msg_type,'(null)') FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date ORDER BY 1",
+        "refresh": 2,
+        "sort": 1,
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": [],
+        "hide": 0
+      },
+      {
+        "name": "search",
+        "label": "Search (nh_id / upstream_id / message)",
+        "type": "textbox",
+        "query": "",
+        "current": {
+          "text": "",
+          "value": ""
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "hide": 0
+      }
+    ]
+  },
+  "annotations": {
+    "list": []
+  },
+  "links": [],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Rows (range)",
+      "description": "Rows matching the filters in the selected time range.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) AS value FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "Distinct upstream_id",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 4,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT upstream_id) AS value FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "Distinct nh_id",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT nh_id) AS value FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 4,
+      "type": "stat",
+      "title": "Distinct receivers",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(DISTINCT upstream_receiver) AS value FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%')"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 5,
+      "type": "stat",
+      "title": "Rows on latest report date",
+      "description": "Ignores filters and time range.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT count(*) AS value FROM aps.internal_reco WHERE report_date = (SELECT max(report_date) FROM aps.internal_reco)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 6,
+      "type": "stat",
+      "title": "Days since last report",
+      "description": "Freshness of the load. Orange from 2 days, red from 3 (ignores filters).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 20,
+        "y": 0,
+        "w": 4,
+        "h": 4
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT (current_date - max(report_date)) AS value FROM aps.internal_reco"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "d",
+          "decimals": 0,
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 2
+              },
+              {
+                "color": "red",
+                "value": 3
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "background",
+        "graphMode": "none",
+        "textMode": "value",
+        "justifyMode": "center"
+      }
+    },
+    {
+      "id": 7,
+      "type": "timeseries",
+      "title": "Rows per day by status",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT report_date::timestamp AS time, COALESCE(status,'(null)') AS metric, count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1,2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "Rows per day by generic type",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT report_date::timestamp AS time, COALESCE(generic_type,'(null)') AS metric, count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1,2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "type": "timeseries",
+      "title": "Rows per day by upstream receiver (top 10)",
+      "description": "Top 10 receivers over the range, the rest grouped as 'others'.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "WITH top AS (SELECT COALESCE(upstream_receiver,'(null)') AS r FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY count(*) DESC LIMIT 10) SELECT report_date::timestamp AS time, CASE WHEN COALESCE(upstream_receiver,'(null)') IN (SELECT r FROM top) THEN COALESCE(upstream_receiver,'(null)') ELSE 'others' END AS metric, count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1,2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "type": "timeseries",
+      "title": "Rows per day by message type",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT report_date::timestamp AS time, COALESCE(msg_type,'(null)') AS metric, count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1,2 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 0
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 11,
+      "type": "piechart",
+      "title": "Status breakdown",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(status,'(null)') AS \"Status\", count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Rows$/"
+        },
+        "pieType": "donut",
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "type": "piechart",
+      "title": "Generic type breakdown",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 6,
+        "y": 20,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(generic_type,'(null)') AS \"Generic type\", count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY 2 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Rows$/"
+        },
+        "pieType": "donut",
+        "displayLabels": [
+          "percent"
+        ],
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "values": [
+            "value",
+            "percent"
+          ]
+        },
+        "tooltip": {
+          "mode": "single"
+        }
+      }
+    },
+    {
+      "id": 13,
+      "type": "bargauge",
+      "title": "Top 15 upstream receivers",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(upstream_receiver,'(null)') AS \"Receiver\", count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY 2 DESC LIMIT 15"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Rows$/"
+        },
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "namePlacement": "top",
+        "minVizHeight": 16
+      }
+    },
+    {
+      "id": 14,
+      "type": "bargauge",
+      "title": "Top 15 log messages",
+      "description": "Most frequent log_msg values (first 90 characters).",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT left(COALESCE(log_msg,'(null)'),90) AS \"Message\", count(*) AS \"Rows\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY 2 DESC LIMIT 15"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "values": true,
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Rows$/"
+        },
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "namePlacement": "top",
+        "minVizHeight": 16
+      }
+    },
+    {
+      "id": 15,
+      "type": "table",
+      "title": "Top incoming paths",
+      "description": "Which paths generate the most rows.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 28,
+        "w": 12,
+        "h": 9
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(incoming_path,'(null)') AS \"Incoming path\", count(*) AS \"Rows\", count(DISTINCT upstream_receiver) AS \"Receivers\", max(report_date) AS \"Last report\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1 ORDER BY 2 DESC LIMIT 50"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "footer": {
+          "show": false
+        },
+        "sortBy": [
+          {
+            "displayName": "Rows",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "type": "timeseries",
+      "title": "Processing time per day (numeric values only)",
+      "description": "processing_time is stored as TEXT: only plain numeric values are plotted. Set the unit in the panel if you know it.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "time_series",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT report_date::timestamp AS time, avg(pt) AS \"Avg\", max(pt) AS \"Max\" FROM (SELECT report_date, CASE WHEN processing_time ~ '^[0-9]+(\\.[0-9]+)?$' THEN processing_time::numeric END AS pt FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%')) t WHERE pt IS NOT NULL GROUP BY 1 ORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "auto"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "calcs": [
+            "lastNotNull",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 17,
+      "type": "table",
+      "title": "Receiver × status",
+      "description": "",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 37,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT COALESCE(upstream_receiver,'(null)') AS \"Receiver\", COALESCE(status,'(null)') AS \"Status\", count(*) AS \"Rows\", count(DISTINCT nh_id) AS \"Distinct nh_id\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') GROUP BY 1,2 ORDER BY 3 DESC"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "footer": {
+          "show": false
+        },
+        "sortBy": [
+          {
+            "displayName": "Rows",
+            "desc": true
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "type": "table",
+      "title": "Detail (latest 1000 rows)",
+      "description": "Raw rows. Use the variables above and the search box to narrow down.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 45,
+        "w": 24,
+        "h": 12
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${DS}"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "editorMode": "code",
+          "rawSql": "SELECT report_date AS \"Report date\", status AS \"Status\", upstream_id AS \"Upstream ID\", upstream_receiver AS \"Receiver\", incoming_path AS \"Incoming path\", nh_id AS \"NH ID\", generic_type AS \"Generic type\", msg_type AS \"Msg type\", log_msg AS \"Log message\", processing_time AS \"Processing time\" FROM aps.internal_reco WHERE report_date >= $__timeFrom()::date AND report_date <= $__timeTo()::date AND COALESCE(status,'(null)') IN ($status) AND COALESCE(upstream_receiver,'(null)') IN ($receiver) AND COALESCE(generic_type,'(null)') IN ($gtype) AND COALESCE(msg_type,'(null)') IN ($mtype) AND (nh_id ILIKE '%${search}%' OR upstream_id ILIKE '%${search}%' OR COALESCE(log_msg,'') ILIKE '%${search}%') ORDER BY report_date DESC, upstream_id LIMIT 1000"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "filterable": true
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Log message"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 500
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Incoming path"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 300
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "footer": {
+          "show": false
+        },
+        "sortBy": [
+          {
+            "displayName": "Report date",
+            "desc": true
+          }
+        ]
+      }
+    }
+  ]
+}
